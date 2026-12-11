@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CEH CyberArena — Ethical Hacking MCQ Mastery</title>
+  <meta name="description" content="Interactive Ethical Hacking (CEH) MCQ Quiz & Exam Simulator covering 18 CEH modules with instant right/wrong feedback and detailed explanations." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
+
+  <!-- Top Navigation -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <button class="brand" id="navHomeBtn" type="button" aria-label="Go to Dashboard">
+        <span class="brand-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2L3 6v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V6l-9-4z" />
+            <path d="M9 12l2 2 4-4" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">CEH CyberArena</span>
+          <span class="brand-sub">Ethical Hacking MCQ Lab</span>
+        </span>
+      </button>
+
+      <nav class="nav-pills" aria-label="Primary Navigation">
+        <button class="nav-pill active" data-view="dashboard" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+          <span>Modules</span>
+        </button>
+        <button class="nav-pill" data-view="bank" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+          <span>Question Bank</span>
+        </button>
+        <button class="nav-pill" data-view="mistakes" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg>
+          <span>Mistakes</span>
+          <span class="pill-badge" id="mistakesCountBadge">0</span>
+        </button>
+        <button class="nav-pill" data-view="bookmarks" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z"/></svg>
+          <span>Saved</span>
+          <span class="pill-badge" id="bookmarksCountBadge">0</span>
+        </button>
+      </nav>
+
+      <div class="topbar-actions">
+        <div class="streak-chip" title="Current Correct Streak">
+          <span class="streak-flame">🔥</span>
+          <span id="hudStreak">0</span>
+        </div>
+        <button class="icon-btn" id="themeToggleBtn" type="button" title="Toggle Dark/Light Theme" aria-label="Toggle Theme">
+          <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72l1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+          <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-shell">
+    <!-- VIEW 1: DASHBOARD & MODULE EXPLORER -->
+    <section id="view-dashboard" class="view active">
+      <!-- Hero Banner -->
+      <div class="hero-card">
+        <div class="hero-content">
+          <div class="hero-eyebrow">
+            <span class="pulse-dot"></span>
+            <span>18 Ethical Hacking Modules • Instant Answer Verification</span>
+          </div>
+          <h1>Master <span class="gradient-text">Ethical Hacking</span> with Precision MCQs</h1>
+          <p class="hero-desc">
+            Practice <strong id="heroTotalQuestions">0</strong> scenario-based &amp; technical questions built directly from your CEH module PDFs. Get instant <strong>Right / Wrong</strong> feedback with deep explanations after every answer.
+          </p>
+          <div class="hero-cta-row">
+            <button class="btn btn-primary btn-lg" id="quickStartAllBtn" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              <span>Quick Start Practice (25 Qs)</span>
+            </button>
+            <button class="btn btn-secondary btn-lg" id="startFullExamBtn" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <span>Timed CEH Mock Exam (50 Qs)</span>
+            </button>
+            <button class="btn btn-ghost btn-lg" id="openCustomBuilderBtn" type="button">
+              <span>Custom Quiz Builder</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="hero-stats-panel">
+          <div class="stat-ring-card">
+            <svg class="progress-ring" viewBox="0 0 120 120">
+              <circle class="ring-bg" cx="60" cy="60" r="52" />
+              <circle class="ring-fill" id="overallAccuracyRing" cx="60" cy="60" r="52" />
+            </svg>
+            <div class="ring-center">
+              <span class="ring-value" id="overallAccuracyPct">0%</span>
+              <span class="ring-label">Accuracy</span>
+            </div>
+          </div>
+          <div class="mini-stats-grid">
+            <div class="mini-stat">
+              <span class="mini-stat-val" id="statAttempted">0</span>
+              <span class="mini-stat-lbl">Attempted</span>
+            </div>
+            <div class="mini-stat">
+              <span class="mini-stat-val text-emerald" id="statCorrect">0</span>
+              <span class="mini-stat-lbl">Correct</span>
+            </div>
+            <div class="mini-stat">
+              <span class="mini-stat-val text-rose" id="statWrong">0</span>
+              <span class="mini-stat-lbl">Wrong</span>
+            </div>
+            <div class="mini-stat">
+              <span class="mini-stat-val text-amber" id="statBestStreak">0</span>
+              <span class="mini-stat-lbl">Best Streak</span>
+            </div>
+          </div>
+          <button class="reset-progress-link" id="resetProgressBtn" type="button">Reset Progress</button>
+        </div>
+      </div>
+
+      <!-- Custom Quiz Builder Drawer (Collapsible) -->
+      <div class="custom-builder-card hidden" id="customBuilderPanel">
+        <div class="builder-header">
+          <div>
+            <h2>Custom Quiz Builder</h2>
+            <p>Select modules, difficulty, feedback mode, and question count</p>
+          </div>
+          <button class="icon-btn" id="closeCustomBuilderBtn" type="button" aria-label="Close Custom Builder">✕</button>
+        </div>
+        <div class="builder-grid">
+          <div class="builder-field">
+            <label for="builderDifficulty">Difficulty</label>
+            <select id="builderDifficulty">
+              <option value="ALL">All Difficulties</option>
+              <option value="Easy">Easy Only</option>
+              <option value="Medium">Medium Only</option>
+              <option value="Hard">Hard Only</option>
+            </select>
+          </div>
+          <div class="builder-field">
+            <label for="builderCount">Questions</label>
+            <select id="builderCount">
+              <option value="10">10 Questions</option>
+              <option value="25" selected>25 Questions</option>
+              <option value="50">50 Questions</option>
+              <option value="100">100 Questions</option>
+              <option value="ALL">All Matching</option>
+            </select>
+          </div>
+          <div class="builder-field">
+            <label for="builderMode">Feedback Mode</label>
+            <select id="builderMode">
+              <option value="instant">Instant Feedback (Sahi / Galat right away)</option>
+              <option value="exam">Timed Exam Mode (Score at end)</option>
+            </select>
+          </div>
+          <div class="builder-field">
+            <label for="builderOrder">Question Order</label>
+            <select id="builderOrder">
+              <option value="shuffled">Shuffled</option>
+              <option value="sequential">Sequential</option>
+            </select>
+          </div>
+        </div>
+        <div class="builder-modules-header">
+          <span>Selected Modules (<span id="selectedModulesCount">18</span>/18)</span>
+          <div class="builder-module-actions">
+            <button class="btn btn-xs btn-ghost" id="selectAllModulesBtn" type="button">Select All</button>
+            <button class="btn btn-xs btn-ghost" id="clearModulesBtn" type="button">Clear</button>
+          </div>
+        </div>
+        <div class="builder-module-chips" id="builderModuleChips"></div>
+        <div class="builder-footer">
+          <span class="builder-match-count" id="builderMatchCount">0 matching questions</span>
+          <button class="btn btn-primary" id="startCustomQuizBtn" type="button">Launch Custom Quiz →</button>
+        </div>
+      </div>
+
+      <!-- Modules Grid Section -->
+      <div class="section-header">
+        <div>
+          <h2>Ethical Hacking Modules</h2>
+          <p class="section-sub">Click any module to start an instant-feedback quiz or practice specific topics</p>
+        </div>
+        <div class="module-filter-wrap">
+          <input type="search" id="moduleSearchInput" class="search-input" placeholder="Filter modules (e.g. SQL, Sniffing, Cloud)..." />
+        </div>
+      </div>
+      <div class="modules-grid" id="modulesGrid"></div>
+    </section>
+
+    <!-- VIEW 2: ACTIVE QUIZ ARENA -->
+    <section id="view-quiz" class="view">
+      <div class="quiz-topbar">
+        <button class="btn btn-ghost btn-sm" id="exitQuizBtn" type="button">← Back to Modules</button>
+        <div class="quiz-meta-center">
+          <span class="quiz-title-badge" id="quizSessionTitle">Practice Session</span>
+          <span class="quiz-mode-pill" id="quizModeBadge">Instant Feedback</span>
+        </div>
+        <div class="quiz-right-hud">
+          <div class="timer-pill hidden" id="quizTimerPill">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <span id="quizTimerText">00:00</span>
+          </div>
+          <div class="live-score-pill" id="liveScorePill">
+            <span class="text-emerald">✓ <strong id="sessionCorrectCount">0</strong></span>
+            <span class="divider-dot">•</span>
+            <span class="text-rose">✕ <strong id="sessionWrongCount">0</strong></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="quiz-progress-wrap">
+        <div class="quiz-progress-info">
+          <span>Question <strong id="qCurrentNum">1</strong> of <strong id="qTotalNum">25</strong></span>
+          <span id="qProgressPct">4%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="quizProgressBar"></div>
+        </div>
+      </div>
+
+      <!-- Question Card -->
+      <article class="question-card" id="questionCard">
+        <div class="question-card-header">
+          <div class="q-tags">
+            <span class="tag tag-module" id="qModuleTag">Module</span>
+            <span class="tag tag-topic" id="qTopicTag">Topic</span>
+            <span class="tag tag-diff" id="qDifficultyTag">Medium</span>
+          </div>
+          <div class="q-card-actions">
+            <button class="bookmark-btn" id="qBookmarkBtn" type="button" title="Bookmark Question (B)" aria-label="Bookmark Question">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <h2 class="question-text" id="qText">Loading question...</h2>
+        <p class="source-ref" id="qSourceRef"></p>
+
+        <div class="options-list" id="optionsList" role="radiogroup" aria-label="Answer Options"></div>
+
+        <!-- Instant Right/Wrong Feedback & Explanation Box -->
+        <div class="feedback-banner hidden" id="feedbackBanner" role="status" aria-live="polite">
+          <div class="feedback-status-row">
+            <div class="feedback-badge" id="feedbackBadge"></div>
+            <span class="feedback-verdict" id="feedbackVerdict"></span>
+          </div>
+          <div class="feedback-explanation" id="feedbackExplanation"></div>
+        </div>
+
+        <div class="question-footer">
+          <div class="kbd-hints">
+            <span><kbd>1</kbd>-<kbd>4</kbd> Select</span>
+            <span><kbd>Enter</kbd> Next</span>
+            <span><kbd>B</kbd> Save</span>
+          </div>
+          <div class="q-nav-btns">
+            <button class="btn btn-secondary" id="prevQuestionBtn" type="button">← Previous</button>
+            <button class="btn btn-primary" id="nextQuestionBtn" type="button">Next Question →</button>
+            <button class="btn btn-emerald hidden" id="finishQuizBtn" type="button">Submit &amp; View Results ✓</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Question Palette / Navigator -->
+      <div class="palette-card">
+        <div class="palette-header">
+          <span>Question Navigator</span>
+          <div class="palette-legend">
+            <span><i class="dot dot-correct"></i> Correct</span>
+            <span><i class="dot dot-wrong"></i> Wrong</span>
+            <span><i class="dot dot-answered"></i> Answered</span>
+            <span><i class="dot dot-current"></i> Current</span>
+          </div>
+        </div>
+        <div class="palette-grid" id="questionPalette"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: QUIZ RESULTS SUMMARY -->
+    <section id="view-results" class="view">
+      <div class="results-hero">
+        <div class="results-gauge-wrap">
+          <svg class="results-ring" viewBox="0 0 140 140">
+            <circle class="ring-bg" cx="70" cy="70" r="60" />
+            <circle class="ring-fill" id="resultsScoreRing" cx="70" cy="70" r="60" />
+          </svg>
+          <div class="ring-center">
+            <span class="ring-value" id="resultsPct">0%</span>
+            <span class="ring-label">Score</span>
+          </div>
+        </div>
+        <div class="results-summary-info">
+          <span class="results-grade-badge" id="resultsGradeBadge">Pass</span>
+          <h2 id="resultsHeadline">Session Complete!</h2>
+          <p id="resultsSubtext">Great work practicing Ethical Hacking.</p>
+          <div class="results-metrics">
+            <div class="metric-box">
+              <span class="metric-val text-emerald" id="resCorrect">0</span>
+              <span class="metric-lbl">Correct</span>
+            </div>
+            <div class="metric-box">
+              <span class="metric-val text-rose" id="resWrong">0</span>
+              <span class="metric-lbl">Wrong</span>
+            </div>
+            <div class="metric-box">
+              <span class="metric-val" id="resSkipped">0</span>
+              <span class="metric-lbl">Unanswered</span>
+            </div>
+            <div class="metric-box">
+              <span class="metric-val text-cyan" id="resTime">00:00</span>
+              <span class="metric-lbl">Time Taken</span>
+            </div>
+          </div>
+          <div class="results-actions">
+            <button class="btn btn-primary" id="retryWrongBtn" type="button">Practice Wrong Answers</button>
+            <button class="btn btn-secondary" id="retakeQuizBtn" type="button">Retake Quiz</button>
+            <button class="btn btn-ghost" id="resultsHomeBtn" type="button">Back to Modules</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="results-review-header">
+        <h3>Detailed Answer Review</h3>
+        <div class="review-filter-tabs">
+          <button class="filter-tab active" data-review-filter="all" type="button">All</button>
+          <button class="filter-tab" data-review-filter="wrong" type="button">Wrong Only</button>
+          <button class="filter-tab" data-review-filter="correct" type="button">Correct Only</button>
+        </div>
+      </div>
+      <div class="review-list" id="resultsReviewList"></div>
+    </section>
+
+    <!-- VIEW 4: QUESTION BANK / SEARCH / MISTAKES / BOOKMARKS -->
+    <section id="view-library" class="view">
+      <div class="library-header">
+        <div>
+          <h2 id="libraryTitle">Question Bank</h2>
+          <p id="librarySubtitle" class="section-sub">Browse, search, and practice all Ethical Hacking MCQs</p>
+        </div>
+        <div class="library-actions">
+          <button class="btn btn-primary hidden" id="practiceLibrarySetBtn" type="button">Practice This Set →</button>
+        </div>
+      </div>
+
+      <div class="library-controls">
+        <input type="search" id="librarySearchInput" class="search-input" placeholder="Search questions, commands (nmap, sqlmap), protocols, or explanations..." />
+        <select id="libraryModuleFilter" class="select-input">
+          <option value="ALL">All Modules</option>
+        </select>
+        <select id="libraryDiffFilter" class="select-input">
+          <option value="ALL">All Difficulties</option>
+          <option value="Easy">Easy</option>
+          <option value="Medium">Medium</option>
+          <option value="Hard">Hard</option>
+        </select>
+      </div>
+
+      <div class="library-count-bar" id="libraryCountBar">Showing 0 questions</div>
+      <div class="library-list" id="libraryList"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>CEH CyberArena — Ethical Hacking MCQ Practice Platform</span>
+      <span>Built from 18 CEH Course Modules • Ready for Render</span>
+    </div>
+  </footer>
+
+  <script src="data/questions.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>

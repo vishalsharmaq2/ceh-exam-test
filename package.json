@@ -1,0 +1,13 @@
+{
+  "name": "ceh-ethical-hacking-mcq-arena",
+  "version": "1.0.0",
+  "description": "Interactive Ethical Hacking (CEH) MCQ Quiz & Exam Simulator built from 18 CEH modules, ready for Render deployment.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "license": "MIT"
+}
